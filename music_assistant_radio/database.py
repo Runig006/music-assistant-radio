@@ -1,10 +1,11 @@
-from collections.abc import Iterator
+from collections.abc import AsyncIterator
 
 from fastapi import Request
-from sqlmodel import Session
+from sqlmodel.ext.asyncio.session import AsyncSession
 
 
-def get_session(request: Request) -> Iterator[Session]:
+async def get_session(request: Request) -> AsyncIterator[AsyncSession]:
     # One session per request, on the engine the lifespan in app.py creates
-    with Session(request.state.engine) as session:
+    # expire_on_commit=False: in async an expired attribute cannot be reloaded implicitly
+    async with AsyncSession(request.state.engine, expire_on_commit=False) as session:
         yield session

@@ -29,9 +29,10 @@ class Settings(BaseSettings):
     # Seconds to wait for a downloaded song to show up in Navidrome
     song_wait_timeout: int
 
-    def get_database_url(self) -> URL:
+    def get_database_url(self, driver: str) -> URL:
+        # The caller picks the driver: alembic runs synchronously with pymysql, the app asynchronously with asyncmy
         return URL.create(
-            "mysql+pymysql",
+            driver,
             username=self.database_user,
             password=self.database_password,
             host=self.database_host,
