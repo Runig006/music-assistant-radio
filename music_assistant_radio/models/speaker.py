@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 from sqlmodel import Field, Relationship, SQLModel
 
@@ -14,4 +14,6 @@ class Speaker(SQLModel, table=True):
     id: str = Field(primary_key=True, max_length=255)
     # None while the speaker is in no radio; a speaker belongs to one radio at most
     radio_id: int | None = Field(default=None, foreign_key="radios.id", ondelete="SET NULL")
-    radio: "Radio | None" = Relationship(back_populates="speakers")
+    # Optional["Radio"], not "Radio | None": SQLModel only unwraps a real Optional to the class name "Radio";
+    # a fully quoted annotation reaches SQLAlchemy as the class name "Radio | None" and the mappers fail
+    radio: Optional["Radio"] = Relationship(back_populates="speakers")
