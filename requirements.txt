@@ -1,6 +1,0 @@
-fastapi>=0.115
-uvicorn>=0.32
-httpx>=0.28
-ytmusicapi>=1.10
-yt-dlp[default]>=2026.3.13
-bgutil-ytdlp-pot-provider>=1.2

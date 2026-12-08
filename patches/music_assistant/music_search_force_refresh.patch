@@ -1,0 +1,49 @@
+music-assistant-radio patch for Music Assistant 2.11.0rc3 (tag 2.11.0rc3, commit 3a82d8591)
+
+Adds force_refresh to the music/search API command. music-assistant-radio waits for songs it
+has just downloaded to show up in Navidrome by searching through Music Assistant; without this
+the first "not found" is cached for hours (combined search cache, per provider search cache
+and @use_cache(3600 * 3) on the opensubsonic provider search) and the song is never found.
+
+Every patched line sits between these markers in the code:
+    # >>> music-assistant-radio patch: force_refresh
+    # <<< music-assistant-radio patch
+plus one docstring line that starts with "(music-assistant-radio patch)".
+
+Apply from the root of the Music Assistant checkout:
+    git apply --check <this file> && git apply <this file>
+Take it out before updating Music Assistant:
+    git apply -R <this file>
+Without the patch, music/search with force_refresh fails with "Invalid parameter: 'force_refresh'".
+
+diff --git a/music_assistant/controllers/music/controller.py b/music_assistant/controllers/music/controller.py
+--- a/music_assistant/controllers/music/controller.py
++++ b/music_assistant/controllers/music/controller.py
+@@ -713,6 +713,9 @@
+         limit: int = 25,
+         library_only: bool = False,
+         providers: list[str] | None = None,
++        # >>> music-assistant-radio patch: force_refresh
++        force_refresh: bool = False,
++        # <<< music-assistant-radio patch
+     ) -> SearchResults:
+         """
+         Perform global search for media items on all providers.
+@@ -726,7 +729,16 @@
+             the library. Omit to search the library and all available providers.
+             Provider items that are in the library are only left out of the results
+             when the library is included.
+-        """
++        :param force_refresh: (music-assistant-radio patch) Skip every search cache:
++            the combined one, the per provider one and the provider's own, so an item
++            just added to a provider is found. The fresh results are still cached.
++        """
++        # >>> music-assistant-radio patch: force_refresh
++        if force_refresh:
++            # BYPASS_CACHE turns every non persistent cache read below into a miss
++            async with self.mass.cache.handle_refresh(True):
++                return await self.search(search_query, media_types, limit, library_only, providers)
++        # <<< music-assistant-radio patch
+         if not search_query.strip():
+             # several providers reject an empty query with a hard error
+             return SearchResults()

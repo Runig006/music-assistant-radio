@@ -1,0 +1,11 @@
+# syntax=docker/dockerfile:1
+FROM python:3.13-slim
+
+WORKDIR /app
+COPY pyproject.toml alembic.ini ./
+COPY music_assistant_radio ./music_assistant_radio
+COPY migrations ./migrations
+RUN pip install --no-cache-dir .
+
+EXPOSE 80
+CMD ["sh", "-c", "alembic upgrade head && python -m music_assistant_radio serve"]
