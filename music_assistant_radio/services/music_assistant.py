@@ -28,7 +28,7 @@ class MusicAssistant:
         http_client: Annotated[httpx2.AsyncClient, Depends(get_http_client)],
     ) -> None:
         self.url: str = settings.ma_url.rstrip("/")
-        self.token: str = settings.ma_token_file.read_text().strip()
+        self.token: str = settings.ma_token
         self.provider: str = settings.ma_provider
         self.song_wait_timeout: int = settings.song_wait_timeout
         self.http_client: httpx2.AsyncClient = http_client
