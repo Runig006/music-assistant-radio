@@ -1,0 +1,44 @@
+.speaker-sheet__meta {
+    margin-top: -8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.speaker-sheet__unavailable {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.speaker-sheet__row {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.speaker-sheet__volume {
+    flex: 0 1 240px;
+}
+
+.speaker-sheet__move {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.speaker-sheet__move-title {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
+.speaker-sheet__target {
+    justify-content: flex-start;
+}

@@ -1,0 +1,16 @@
+@use 'sass:color';
+@use '../functions/colors' as *;
+
+@mixin primary-colors($color, $dark, $light) {
+    --primary: #{$color};
+    --primary-contrast: #{color-contrast($color, $dark, $light)};
+    --primary-soft: #{color.change($color, $alpha: 0.15)};
+    --primary-border: #{color.change($color, $alpha: 0.4)};
+}
+
+@mixin status-colors($name, $color, $background, $light) {
+    --#{$name}: #{$color};
+    --#{$name}-text: #{color.mix($light, $color, 40%)};
+    --#{$name}-soft: #{color.mix($color, $background, 18%)};
+    --#{$name}-border: #{color.mix($color, $background, 45%)};
+}

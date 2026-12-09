@@ -1,7 +1,17 @@
+<template>
+    <div class="background" aria-hidden="true" :class="{ 'background--playing': playingThemes.length > 0 }">
+        <img class="background__image" :src="backgroundImage" alt="">
+        <div v-for="light in lights" :key="light.index" class="background__light" :class="light.themeClass" :style="light.style"></div>
+        <div class="background__rings" :class="ringTheme">
+            <div v-for="ringNumber in RING_COUNT" :key="ringNumber" class="background__ring" :style="getRingStyle(ringNumber)"></div>
+        </div>
+    </div>
+</template>
+
 <script setup>
 import { computed } from 'vue';
 import backgroundImage from '../assets/background.jpg';
-import { getRadioColor } from '../formatting.js';
+import { RADIO_THEMES, getRadioTheme } from '../formatting.js';
 import { useRadioStore } from '../stores/radios.js';
 
 //Where the four lights sit, in % of the screen, and their size in vmax
@@ -11,8 +21,6 @@ const LIGHT_SPOTS = [
     { x: 70, y: 88, size: 76 },
     { x: 28, y: 94, size: 56 }
 ];
-//The colours of the lights while no radio plays
-const CALM_COLORS = ['#f5a524', '#2dd4bf', '#ff7a6b', '#a78bfa'];
 //Furthest a light drifts from its spot, in vw and vh
 const DRIFT_RANGE_X = 18;
 const DRIFT_RANGE_Y = 14;
@@ -22,29 +30,29 @@ const radios = useRadioStore();
 //Each light gets its own path once, so they do not move in step
 const lightDrifts = createLightDrifts();
 
-const playingColors = computed(function () {
-    const colors = [];
+const playingThemes = computed(function () {
+    const themes = [];
     for (const radio of radios.radios) {
         if (radio.state === 'playing') {
-            colors.push(getRadioColor(radio.id));
+            themes.push(getRadioTheme(radio.id));
         }
     }
-    return colors;
+    return themes;
 });
 
 const lights = computed(function () {
     const result = [];
     for (let index = 0; index < LIGHT_SPOTS.length; index++) {
-        result.push({ index: index, style: getLightStyle(index) });
+        result.push({ index: index, themeClass: getLightTheme(index), style: getLightStyle(index) });
     }
     return result;
 });
 
-const ringColor = computed(function () {
-    if (playingColors.value.length === 0) {
-        return '#ffffff';
+const ringTheme = computed(function () {
+    if (playingThemes.value.length === 0) {
+        return '';
     } else {
-        return playingColors.value[0];
+        return playingThemes.value[0];
     }
 });
 
@@ -69,23 +77,22 @@ function getRandomDrift() {
     return 'translate(' + x.toFixed(1) + 'vw, ' + y.toFixed(1) + 'vh) scale(' + scale.toFixed(2) + ')';
 }
 
-//The lights take the colours of the radios that play; when none plays everything calms down
+//The lights take the themes of the radios that play; while none plays they show the first themes, calmed down
+function getLightTheme(index) {
+    if (playingThemes.value.length > 0) {
+        return playingThemes.value[index % playingThemes.value.length];
+    } else {
+        return RADIO_THEMES[index];
+    }
+}
+
 function getLightStyle(index) {
     const spot = LIGHT_SPOTS[index];
-    const isPlaying = playingColors.value.length > 0;
-    let color;
-    if (isPlaying) {
-        color = playingColors.value[index % playingColors.value.length];
-    } else {
-        color = CALM_COLORS[index];
-    }
     const style = Object.assign({}, lightDrifts[index]);
     style.left = 'calc(' + spot.x + '% - ' + spot.size / 2 + 'vmax)';
     style.top = 'calc(' + spot.y + '% - ' + spot.size / 2 + 'vmax)';
     style.width = spot.size + 'vmax';
     style.height = spot.size + 'vmax';
-    style.background = 'radial-gradient(circle, ' + color + ' 0%, transparent 62%)';
-    style.opacity = isPlaying ? 0.42 : 0.14;
     return style;
 }
 
@@ -93,96 +100,3 @@ function getRingStyle(ringNumber) {
     return { animationDelay: (-(ringNumber - 1) * 1.4) + 's' };
 }
 </script>
-
-<template>
-    <div class="background" aria-hidden="true">
-        <img class="background__image" :src="backgroundImage" alt="">
-        <div v-for="light in lights" :key="light.index" class="background__light" :style="light.style"></div>
-        <div class="background__rings" :class="{ 'background__rings--visible': playingColors.length > 0 }" :style="{ '--ring-color': ringColor }">
-            <div v-for="ringNumber in RING_COUNT" :key="ringNumber" class="background__ring" :style="getRingStyle(ringNumber)"></div>
-        </div>
-    </div>
-</template>
-
-<style scoped>
-.background {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-    background: #090a10;
-}
-
-.background__image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.background__light {
-    position: absolute;
-    border-radius: 50%;
-    transition: opacity 2.5s ease;
-    animation-name: light-drift;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-    animation-timing-function: ease-in-out;
-}
-
-.background__rings {
-    position: absolute;
-    left: -6vmax;
-    bottom: -6vmax;
-    opacity: 0;
-    transition: opacity 2s ease;
-}
-
-.background__rings--visible {
-    opacity: 1;
-}
-
-.background__ring {
-    position: absolute;
-    left: -12vmax;
-    top: -12vmax;
-    width: 24vmax;
-    height: 24vmax;
-    border-radius: 50%;
-    border: 2px solid color-mix(in srgb, var(--ring-color) 40%, transparent);
-    opacity: 0;
-    animation: ring-wave 7s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
-}
-
-@keyframes light-drift {
-    0% {
-        transform: translate(0, 0) scale(1);
-    }
-    33% {
-        transform: var(--drift-1);
-    }
-    66% {
-        transform: var(--drift-2);
-    }
-    100% {
-        transform: var(--drift-3);
-    }
-}
-
-@keyframes ring-wave {
-    0% {
-        transform: scale(0.3);
-        opacity: 0;
-    }
-    12% {
-        transform: scale(1.2);
-        opacity: 0.55;
-    }
-    100% {
-        transform: scale(7);
-        opacity: 0;
-    }
-}
-</style>

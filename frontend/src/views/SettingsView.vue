@@ -1,36 +1,3 @@
-<script setup>
-import { onMounted, ref } from 'vue';
-import { useI18n } from 'vue-i18n';
-import AppIcon from '../components/AppIcon.vue';
-import SettingsSpeakerRow from '../components/SettingsSpeakerRow.vue';
-import SyncAllResult from '../components/SyncAllResult.vue';
-import { handleAppError } from '../errors.js';
-import { useRadioStore } from '../stores/radios.js';
-import { useSpeakerStore } from '../stores/speakers.js';
-
-const radios = useRadioStore();
-const speakers = useSpeakerStore();
-const { t } = useI18n();
-//The radios that failed in the last "sync all"; null until it is pressed
-const syncFailures = ref(null);
-
-onMounted(loadSpeakers);
-
-//Started on mount, not by a click: Vue does not catch what fails here
-async function loadSpeakers() {
-    try {
-        await speakers.fetchMusicAssistantSpeakers();
-    } catch (error) {
-        handleAppError(error);
-    }
-}
-
-async function syncAllRadios() {
-    const failures = await radios.syncAllRadios();
-    syncFailures.value = failures;
-}
-</script>
-
 <template>
     <section class="settings">
         <h1 class="page-title">{{ t('settings.title') }}</h1>
@@ -57,71 +24,101 @@ async function syncAllRadios() {
                     <SettingsSpeakerRow v-for="speaker in speakers.musicAssistantSpeakers" :key="speaker.id" :speaker="speaker" />
                 </ul>
                 <p class="settings__note">{{ t('settings.note') }}</p>
+                <div class="settings__header">
+                    <div>
+                        <h2 class="settings__title">{{ t('settings.radioSongs') }}</h2>
+                        <p class="muted">{{ t('settings.radioSongsHint') }}</p>
+                    </div>
+                    <button type="button" class="button button--danger" @click="askToPurgeSongs">
+                        <AppIcon name="trash" :size="18" />
+                        {{ t('settings.purgeSongs') }}
+                    </button>
+                </div>
+                <p v-if="purgeStatus !== null && !purgeStatus.done" class="muted" role="status">{{ t('settings.purgePending') }}</p>
+                <p v-if="purgeStatus !== null && purgeStatus.done" class="muted" role="status">
+                    {{ t('settings.purgeDone', { trashed: purgeStatus.trashed, kept: purgeStatus.kept }) }}
+                </p>
             </div>
         </div>
+        <PurgeRadioSongsModal v-if="isPurgeAsked" @close="closePurgeModal" @requested="loadPurgeStatus" />
     </section>
 </template>
 
-<style scoped>
-.settings {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+<script setup>
+import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import AppIcon from '../components/AppIcon.vue';
+import PurgeRadioSongsModal from '../components/PurgeRadioSongsModal.vue';
+import SettingsSpeakerRow from '../components/SettingsSpeakerRow.vue';
+import SyncAllResult from '../components/SyncAllResult.vue';
+import { handleAppError } from '../errors.js';
+import { useConnectionStore } from '../stores/connection.js';
+import { useRadioStore } from '../stores/radios.js';
+import { useSpeakerStore } from '../stores/speakers.js';
+
+const connection = useConnectionStore();
+const radios = useRadioStore();
+const speakers = useSpeakerStore();
+const { t } = useI18n();
+//The radios that failed in the last "sync all"; null until it is pressed
+const syncFailures = ref(null);
+//Whether the confirmation of the purge is open
+const isPurgeAsked = ref(false);
+//The last purge the server knows: {done, trashed, kept} once done; null when there is none
+const purgeStatus = ref(null);
+const stopListening = connection.listenToTopics(readChangedTopics);
+
+onMounted(function () {
+    loadSpeakers();
+    loadPurgeStatus();
+});
+
+onBeforeUnmount(stopListening);
+
+//Started on mount, not by a click: Vue does not catch what fails here
+async function loadSpeakers() {
+    try {
+        await speakers.fetchMusicAssistantSpeakers();
+    } catch (error) {
+        handleAppError(error);
+    }
 }
 
-.settings__layout {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 18px;
+async function syncAllRadios() {
+    const failures = await radios.syncAllRadios();
+    syncFailures.value = failures;
 }
 
-.settings__nav {
-    flex: 0 1 245px;
+function askToPurgeSongs() {
+    isPurgeAsked.value = true;
 }
 
-.settings__nav-item {
-    min-height: 44px;
-    padding: 0 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-radius: 10px;
-    background: var(--color-surface-2);
-    font-weight: 600;
+function closePurgeModal() {
+    isPurgeAsked.value = false;
 }
 
-.settings__content {
-    flex: 1 1 480px;
-    min-width: 0;
-    max-width: 770px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+//Read once here; the server says when the librarian answers, with the "purge" topic
+async function loadPurgeStatus() {
+    try {
+        await readPurgeStatus();
+    } catch (error) {
+        handleAppError(error);
+    }
 }
 
-.settings__header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+async function readPurgeStatus() {
+    purgeStatus.value = await radios.getRadioSongsPurgeStatus();
 }
 
-.settings__title {
-    font-size: 18px;
+//A speaker added to or removed from Music Assistant, or the purge answered; the connection keeps what fails for its banner
+function readChangedTopics(topics) {
+    const reads = [];
+    if (topics.includes('speakers')) {
+        reads.push(speakers.fetchMusicAssistantSpeakers());
+    }
+    if (topics.includes('purge')) {
+        reads.push(readPurgeStatus());
+    }
+    return Promise.all(reads);
 }
-
-.settings__speakers {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-radius: 14px;
-    overflow: hidden;
-}
-
-.settings__note {
-    font-size: 13px;
-    color: var(--color-muted);
-}
-</style>
+</script>

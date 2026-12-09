@@ -1,0 +1,16 @@
+.app {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+}
+
+.app--dragging {
+    user-select: none;
+    cursor: grabbing;
+}
+
+.app__main {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 20px 16px 120px;
+}

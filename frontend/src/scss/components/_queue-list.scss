@@ -1,0 +1,33 @@
+.queue-list {
+    padding: 8px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.queue-list__header {
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.queue-list__title {
+    font-size: 17px;
+}
+
+.queue-list__count {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.queue-list__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.queue-list__empty {
+    padding: 16px 10px;
+    color: var(--muted);
+}

@@ -1,0 +1,44 @@
+@use 'sass:color';
+@use 'sass:map';
+@use '../mixins/colors' as *;
+
+$body-bg: #0f1115;
+$body-color: #e9ebf1;
+$white: #ffffff;
+//One per radio; the class .theme-<name> makes it the primary of everything inside. Quoted keys: teal, coral... are also CSS colour names
+$themes: (
+    'amber': #f5a524,
+    'teal': #2dd4bf,
+    'coral': #ff7a6b,
+    'violet': #a78bfa,
+    'lime': #84cc16,
+    'sky': #38bdf8
+);
+$primary: map.get($themes, 'amber');
+$success: #2fb67a;
+$warning: #c77700;
+$danger: #c93636;
+$info: #7a5af5;
+//How much of the text colour each surface mixes over the background
+$surface-shades: (
+    surface: 5%,
+    surface-2: 10%,
+    border: 13%,
+    track: 20%,
+    muted: 65%
+);
+
+:root {
+    --bg: #{$body-bg};
+    --text: #{$body-color};
+    --white: #{$white};
+    --backdrop: #{color.scale($body-bg, $lightness: -40%)};
+    @each $name, $amount in $surface-shades {
+        --#{$name}: #{color.mix($body-color, $body-bg, $amount)};
+    }
+    @include primary-colors($primary, $body-bg, $white);
+    @include status-colors(success, $success, $body-bg, $white);
+    @include status-colors(warning, $warning, $body-bg, $white);
+    @include status-colors(danger, $danger, $body-bg, $white);
+    @include status-colors(info, $info, $body-bg, $white);
+}

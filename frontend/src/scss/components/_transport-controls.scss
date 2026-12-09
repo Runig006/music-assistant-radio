@@ -1,0 +1,50 @@
+.transport {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.transport button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+}
+
+.transport button:disabled {
+    opacity: 0.4;
+}
+
+.transport__toggle {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    color: var(--muted);
+}
+
+.transport__toggle--on {
+    color: var(--primary);
+}
+
+.transport__skip {
+    width: 44px;
+    height: 44px;
+}
+
+.transport .transport__play {
+    width: 56px;
+    height: 56px;
+    background: var(--primary);
+    color: var(--primary-contrast);
+}
+
+.transport__repeat-one {
+    position: absolute;
+    top: 4px;
+    right: 3px;
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1;
+}

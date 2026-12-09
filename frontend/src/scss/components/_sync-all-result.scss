@@ -1,0 +1,15 @@
+.sync-result {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-radius: 14px;
+    background: var(--success-soft);
+    color: var(--success-text);
+    font-size: 14px;
+}
+
+.sync-result--failed {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+}

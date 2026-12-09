@@ -11,6 +11,7 @@ from sqlmodel.sql.expression import SelectOfScalar
 from music_assistant_radio.database import get_session
 from music_assistant_radio.models.radio import Radio
 from music_assistant_radio.services.music_assistant import MusicAssistant
+from music_assistant_radio.services.radio_downloads import RadioDownloads, get_radio_downloads
 
 # Tries to sync a radio before giving up when Music Assistant fails (5xx): a restart or a hiccup passes in seconds
 SYNC_ATTEMPTS: int = 3
@@ -36,9 +37,11 @@ class Radios:
         self,
         session: Annotated[AsyncSession, Depends(get_session)],
         music_assistant: Annotated[MusicAssistant, Depends()],
+        radio_downloads: Annotated[RadioDownloads, Depends(get_radio_downloads)],
     ) -> None:
         self.session: AsyncSession = session
         self.music_assistant: MusicAssistant = music_assistant
+        self.radio_downloads: RadioDownloads = radio_downloads
 
     # region Radios
 
@@ -66,6 +69,7 @@ class Radios:
             "name": radio.name,
             "player_id": radio.player_id,
             "paused_without_speakers": radio.paused_without_speakers,
+            "download": self.radio_downloads.get_radio_download_status(radio.id),
         }
         if queue is None or group is None:
             return view | {

@@ -5,6 +5,7 @@ from pydantic import StringConstraints
 
 from music_assistant_radio.models.radio import Radio
 from music_assistant_radio.services.music_assistant import MusicAssistant
+from music_assistant_radio.services.radio_downloads import RadioDownloads, get_radio_downloads
 from music_assistant_radio.services.radios import Radios
 
 router: APIRouter = APIRouter()
@@ -40,7 +41,13 @@ async def rename_radio(
 
 
 @router.delete("/api/radios/{radio_id}", status_code=204)
-async def delete_radio(radios: Annotated[Radios, Depends()], radio_id: int) -> None:
+async def delete_radio(
+    radios: Annotated[Radios, Depends()],
+    radio_downloads: Annotated[RadioDownloads, Depends(get_radio_downloads)],
+    radio_id: int,
+) -> None:
+    # A download still running would put its songs into a radio that is gone
+    radio_downloads.stop_radio_download(radio_id)
     await radios.delete_radio(radio_id)
 
 # endregion

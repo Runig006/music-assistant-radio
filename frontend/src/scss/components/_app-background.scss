@@ -1,0 +1,86 @@
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--backdrop);
+}
+
+.background__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.background__light {
+    position: absolute;
+    border-radius: 50%;
+    transition: opacity 2.5s ease;
+    animation-name: light-drift;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-timing-function: ease-in-out;
+    background: radial-gradient(circle, var(--primary) 0%, transparent 62%);
+    opacity: 0.14;
+}
+
+.background--playing .background__light {
+    opacity: 0.42;
+}
+
+.background__rings {
+    position: absolute;
+    left: -6vmax;
+    bottom: -6vmax;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.background--playing .background__rings {
+    opacity: 1;
+}
+
+.background__ring {
+    position: absolute;
+    left: -12vmax;
+    top: -12vmax;
+    width: 24vmax;
+    height: 24vmax;
+    border-radius: 50%;
+    border: 2px solid var(--primary-border);
+    opacity: 0;
+    animation: ring-wave 7s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+@keyframes light-drift {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: var(--drift-1);
+    }
+    66% {
+        transform: var(--drift-2);
+    }
+    100% {
+        transform: var(--drift-3);
+    }
+}
+
+@keyframes ring-wave {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    12% {
+        transform: scale(1.2);
+        opacity: 0.55;
+    }
+    100% {
+        transform: scale(7);
+        opacity: 0;
+    }
+}

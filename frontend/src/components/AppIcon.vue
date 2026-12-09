@@ -1,3 +1,19 @@
+<template>
+    <svg
+        :width="size"
+        :height="size"
+        viewBox="0 0 24 24"
+        :fill="icon.isSolid ? 'currentColor' : 'none'"
+        :stroke="icon.isSolid ? 'none' : 'currentColor'"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+    >
+        <path v-for="path in icon.paths" :key="path" :d="path" />
+    </svg>
+</template>
+
 <script setup>
 import { computed } from 'vue';
 
@@ -54,19 +70,3 @@ const icon = computed(function () {
     return ICONS[props.name];
 });
 </script>
-
-<template>
-    <svg
-        :width="size"
-        :height="size"
-        viewBox="0 0 24 24"
-        :fill="icon.isSolid ? 'currentColor' : 'none'"
-        :stroke="icon.isSolid ? 'none' : 'currentColor'"
-        stroke-width="2.2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-    >
-        <path v-for="path in icon.paths" :key="path" :d="path" />
-    </svg>
-</template>

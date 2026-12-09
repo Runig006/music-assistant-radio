@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     ma_provider: str
     # Seconds to wait for a downloaded song to show up in Navidrome
     song_wait_timeout: int
+    # The folder the librarian watches: radio downloads are handed to it there and its receipts come back from it
+    inbox_dir: str
+    # URL of the bgutil PO token server yt-dlp asks for YouTube tokens; empty turns it off
+    pot_provider_url: str
 
     def get_database_url(self, driver: str) -> URL:
         # The caller picks the driver: alembic runs synchronously with pymysql, the app asynchronously with asyncmy

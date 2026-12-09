@@ -1,7 +1,21 @@
+<template>
+    <div class="now-playing">
+        <VinylDisc :is-spinning="radio.state === 'playing'" />
+        <div class="now-playing__text">
+            <slot name="label"></slot>
+            <template v-if="radio.current_item !== null">
+                <MarqueeText class="now-playing__title mono" :text="getQueueItemTitle(radio.current_item)" />
+                <MarqueeText class="now-playing__subtitle" :text="subtitle" />
+            </template>
+            <p v-else class="muted">{{ emptyText }}</p>
+        </div>
+    </div>
+</template>
+
 <script setup>
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { getQueueItemAlbum, getQueueItemArtists, getQueueItemTitle, getRadioColor } from '../formatting.js';
+import { getQueueItemAlbum, getQueueItemArtists, getQueueItemTitle } from '../formatting.js';
 import MarqueeText from './MarqueeText.vue';
 import VinylDisc from './VinylDisc.vue';
 
@@ -33,40 +47,3 @@ const emptyText = computed(function () {
     }
 });
 </script>
-
-<template>
-    <div class="now-playing">
-        <VinylDisc :color="getRadioColor(radio.id)" :is-spinning="radio.state === 'playing'" />
-        <div class="now-playing__text">
-            <slot name="label"></slot>
-            <template v-if="radio.current_item !== null">
-                <MarqueeText class="now-playing__title mono" :text="getQueueItemTitle(radio.current_item)" />
-                <MarqueeText class="now-playing__subtitle" :text="subtitle" />
-            </template>
-            <p v-else class="muted">{{ emptyText }}</p>
-        </div>
-    </div>
-</template>
-
-<style scoped>
-.now-playing {
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.now-playing__text {
-    flex-grow: 1;
-    min-width: 0;
-}
-
-.now-playing__title {
-    font-size: 19px;
-}
-
-.now-playing__subtitle {
-    font-size: 13px;
-    color: var(--color-muted);
-}
-</style>

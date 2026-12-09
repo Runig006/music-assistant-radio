@@ -1,0 +1,8 @@
+@use '../variables/colors' as colors;
+@use '../mixins/colors' as *;
+
+@each $name, $color in colors.$themes {
+    .theme-#{$name} {
+        @include primary-colors($color, colors.$body-bg, colors.$white);
+    }
+}

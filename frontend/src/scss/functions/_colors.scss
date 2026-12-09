@@ -1,0 +1,15 @@
+@use 'sass:color';
+@use 'sass:math';
+
+//Text colour that reads on $color: $dark on light colours, $light on dark ones
+@function color-contrast($color, $dark, $light) {
+    $red: color.channel($color, "red", $space: rgb);
+    $green: color.channel($color, "green", $space: rgb);
+    $blue: color.channel($color, "blue", $space: rgb);
+    $brightness: math.div($red * 299 + $green * 587 + $blue * 114, 1000);
+    @if $brightness >= 150 {
+        @return $dark;
+    } @else {
+        @return $light;
+    }
+}

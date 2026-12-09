@@ -1,0 +1,28 @@
+.button {
+    min-height: 44px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-weight: 600;
+}
+
+.button--primary {
+    border: 0;
+    background: var(--primary);
+    color: var(--primary-contrast);
+}
+
+.button--danger {
+    border: 0;
+    background: var(--danger);
+    color: var(--white);
+}
+
+.button:disabled {
+    opacity: 0.4;
+}

@@ -1,0 +1,19 @@
+.drag-ghost {
+    position: fixed;
+    z-index: 70;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    background: var(--primary);
+    color: var(--primary-contrast);
+    font-size: 14px;
+    box-shadow: var(--shadow);
+    transform: translate(12px, 12px) rotate(-2deg);
+    pointer-events: none;
+}
+
+.drag-ghost__target {
+    font-size: 12px;
+    font-weight: 600;
+}

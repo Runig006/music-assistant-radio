@@ -1,3 +1,13 @@
+<template>
+    <BaseDialog v-if="radio !== undefined" :title="t('deleteRadio.title', { name: radio.name })" @close="closeModal">
+        <p>{{ consequence }}</p>
+        <div class="delete-radio__buttons">
+            <button type="button" class="button" @click="closeModal">{{ t('deleteRadio.cancel') }}</button>
+            <button type="button" class="button button--danger" @click="deleteRadio">{{ t('deleteRadio.confirm') }}</button>
+        </div>
+    </BaseDialog>
+</template>
+
 <script setup>
 import { computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -49,21 +59,3 @@ async function deleteRadio() {
     closeModal();
 }
 </script>
-
-<template>
-    <BaseDialog v-if="radio !== undefined" :title="t('deleteRadio.title', { name: radio.name })" @close="closeModal">
-        <p>{{ consequence }}</p>
-        <div class="delete-radio__buttons">
-            <button type="button" class="button" @click="closeModal">{{ t('deleteRadio.cancel') }}</button>
-            <button type="button" class="button button--danger" @click="deleteRadio">{{ t('deleteRadio.confirm') }}</button>
-        </div>
-    </BaseDialog>
-</template>
-
-<style scoped>
-.delete-radio__buttons {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-}
-</style>

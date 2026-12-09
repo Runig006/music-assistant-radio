@@ -1,62 +1,5 @@
-<script setup>
-import { computed } from 'vue';
-import { useI18n } from 'vue-i18n';
-import { useRadioStore } from '../stores/radios.js';
-import AppIcon from './AppIcon.vue';
-
-//The repeat button goes round: off, the whole queue, this song. Music Assistant may report "unknown"
-const NEXT_REPEAT_MODES = {
-    off: 'all',
-    all: 'one',
-    one: 'off',
-    unknown: 'off'
-};
-const REPEAT_LABEL_KEYS = {
-    off: 'transport.repeat.off',
-    all: 'transport.repeat.all',
-    one: 'transport.repeat.one',
-    unknown: 'transport.repeat.off'
-};
-
-const props = defineProps({
-    radio: { type: Object, required: true },
-    color: { type: String, required: true }
-});
-
-const radios = useRadioStore();
-const { t } = useI18n();
-
-const isPlaying = computed(function () {
-    return props.radio.state === 'playing';
-});
-
-const hasSong = computed(function () {
-    return props.radio.current_item !== null;
-});
-
-function playPause() {
-    return radios.playPauseRadio(props.radio.id);
-}
-
-function playPrevious() {
-    return radios.playPreviousOnRadio(props.radio.id);
-}
-
-function playNext() {
-    return radios.playNextOnRadio(props.radio.id);
-}
-
-function toggleShuffle() {
-    return radios.setRadioShuffle(props.radio.id, !props.radio.shuffle_enabled);
-}
-
-function changeRepeat() {
-    return radios.setRadioRepeat(props.radio.id, NEXT_REPEAT_MODES[props.radio.repeat_mode]);
-}
-</script>
-
 <template>
-    <div class="transport" :style="{ '--transport-color': color }">
+    <div class="transport">
         <button
             type="button"
             class="transport__toggle"
@@ -91,55 +34,58 @@ function changeRepeat() {
     </div>
 </template>
 
-<style scoped>
-.transport {
-    display: flex;
-    align-items: center;
-    gap: 4px;
+<script setup>
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useRadioStore } from '../stores/radios.js';
+import AppIcon from './AppIcon.vue';
+
+//The repeat button goes round: off, the whole queue, this song. Music Assistant may report "unknown"
+const NEXT_REPEAT_MODES = {
+    off: 'all',
+    all: 'one',
+    one: 'off',
+    unknown: 'off'
+};
+const REPEAT_LABEL_KEYS = {
+    off: 'transport.repeat.off',
+    all: 'transport.repeat.all',
+    one: 'transport.repeat.one',
+    unknown: 'transport.repeat.off'
+};
+
+const props = defineProps({
+    radio: { type: Object, required: true }
+});
+
+const radios = useRadioStore();
+const { t } = useI18n();
+
+const isPlaying = computed(function () {
+    return props.radio.state === 'playing';
+});
+
+const hasSong = computed(function () {
+    return props.radio.current_item !== null;
+});
+
+function playPause() {
+    return radios.playPauseRadio(props.radio.id);
 }
 
-.transport button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
+function playPrevious() {
+    return radios.playPreviousOnRadio(props.radio.id);
 }
 
-.transport button:disabled {
-    opacity: 0.4;
+function playNext() {
+    return radios.playNextOnRadio(props.radio.id);
 }
 
-.transport__toggle {
-    position: relative;
-    width: 36px;
-    height: 36px;
-    color: var(--color-muted);
+function toggleShuffle() {
+    return radios.setRadioShuffle(props.radio.id, !props.radio.shuffle_enabled);
 }
 
-.transport__toggle--on {
-    color: var(--transport-color);
+function changeRepeat() {
+    return radios.setRadioRepeat(props.radio.id, NEXT_REPEAT_MODES[props.radio.repeat_mode]);
 }
-
-.transport__skip {
-    width: 44px;
-    height: 44px;
-}
-
-.transport .transport__play {
-    width: 56px;
-    height: 56px;
-    background: var(--transport-color);
-    color: #111216;
-}
-
-.transport__repeat-one {
-    position: absolute;
-    top: 4px;
-    right: 3px;
-    font-size: 9px;
-    font-weight: 800;
-    line-height: 1;
-}
-</style>
+</script>

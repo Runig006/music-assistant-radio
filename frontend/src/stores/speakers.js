@@ -15,8 +15,16 @@ export const useSpeakerStore = defineStore('speakers', function () {
         });
     });
 
+    //Reads can overlap when changes come one after another: only the answer to the last one is kept
+    let lastReadNumber = 0;
+
     async function fetchRegisteredSpeakers() {
+        lastReadNumber += 1;
+        const readNumber = lastReadNumber;
         const list = await speakersApi.getRegisteredSpeakers();
+        if (readNumber !== lastReadNumber) {
+            return;
+        }
         registeredSpeakers.value = list;
     }
 
@@ -53,9 +61,9 @@ export const useSpeakerStore = defineStore('speakers', function () {
         await fetchRegisteredSpeakers();
     }
 
+    //Called many times while a slider moves: the live connection brings the new volume, nothing is read here
     async function setSpeakerVolume(speakerId, volumeLevel) {
         await speakersApi.setSpeakerVolume(speakerId, volumeLevel);
-        await fetchRegisteredSpeakers();
     }
 
     async function registerSpeaker(speakerId) {

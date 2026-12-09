@@ -1,3 +1,17 @@
+<template>
+    <div class="app" :class="{ 'app--dragging': isDragging }">
+        <AppBackground />
+        <AppNavbar :is-menu-open="isMenuOpen" @open-menu="openMenu" />
+        <AppMenu v-if="isMenuOpen" @close="closeMenu" />
+        <main class="app__main">
+            <OfflineBanner />
+            <RouterView />
+        </main>
+        <DragGhost />
+        <ToastStack />
+    </div>
+</template>
+
 <script setup>
 import { computed, onMounted, ref } from 'vue';
 import AppBackground from './components/AppBackground.vue';
@@ -22,7 +36,7 @@ const isDragging = computed(function () {
 onMounted(startApp);
 
 function startApp() {
-    connection.startRefreshing();
+    connection.connect();
     clock.startClock();
 }
 
@@ -34,36 +48,3 @@ function closeMenu() {
     isMenuOpen.value = false;
 }
 </script>
-
-<template>
-    <div class="app" :class="{ 'app--dragging': isDragging }">
-        <AppBackground />
-        <AppNavbar :is-menu-open="isMenuOpen" @open-menu="openMenu" />
-        <AppMenu v-if="isMenuOpen" @close="closeMenu" />
-        <main class="app__main">
-            <OfflineBanner />
-            <RouterView />
-        </main>
-        <DragGhost />
-        <ToastStack />
-    </div>
-</template>
-
-<style scoped>
-.app {
-    position: relative;
-    isolation: isolate;
-    min-height: 100vh;
-}
-
-.app--dragging {
-    user-select: none;
-    cursor: grabbing;
-}
-
-.app__main {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 20px 16px 120px;
-}
-</style>

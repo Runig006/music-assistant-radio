@@ -9,13 +9,24 @@ export default {
         settings: 'Ajustes'
     },
     connection: {
+        lost: 'Sin conexión en directo con la API.',
         offline: 'Sin conexión con la API.',
         failing: 'La API falla ({statusCode}): {detail}',
-        retrying: 'Reintentando cada {seconds} s; lo que ves puede estar desactualizado.'
+        outdated: 'Reconectando; lo que ves puede estar desactualizado.'
     },
     home: {
         title: 'Radios',
         newRadio: 'Nueva radio'
+    },
+    addLink: {
+        title: 'Añadir lista a {name}',
+        linkLabel: 'Enlace de YouTube',
+        linkPlaceholder: 'Vídeo, lista o Mix',
+        linkHint: 'Hasta 100 canciones, al final de la cola. Se bajan unas pocas por delante de la que suena; si la radio está parada, empieza a sonar con la primera.',
+        linkInvalid: 'No reconozco ese enlace de YouTube.',
+        linkEmpty: 'Ese enlace no tiene canciones.',
+        add: 'Añadir',
+        cancel: 'Cancelar'
     },
     freeSpeakers: {
         title: 'Altavoces libres',
@@ -32,6 +43,7 @@ export default {
         nameLength: 'Entre 1 y 100 caracteres.',
         queue: 'Cola · {count}',
         openQueue: 'Ver la cola de {name}',
+        addLink: 'Añadir lista de YouTube a {name}',
         delete: 'Borrar {name}',
         pausedWithoutSpeakers: 'Pausada sin altavoces. Añade uno y seguirá sonando.',
         unavailable: 'Music Assistant no tiene cargado el grupo de esta radio.',
@@ -39,7 +51,9 @@ export default {
         dropSpeakerHere: 'Arrastra aquí un altavoz libre.',
         dropHere: 'Suelta aquí',
         alreadyHere: 'Ya está aquí',
-        volume: 'Volumen de {name}'
+        volume: 'Volumen de {name}',
+        downloading: 'Descargando {done}/{total}',
+        downloadError: 'Descarga parada: {error}'
     },
     nowPlaying: {
         nothing: 'Nada sonando',
@@ -128,7 +142,18 @@ export default {
         unregister: 'Quitar',
         note: 'Registrado = la app lo puede meter en una radio. Al desregistrarlo sale de su radio.',
         allSynced: 'Todas las radios sincronizadas',
-        someFailed: 'Fallaron {failed} de {total} radios'
+        someFailed: 'Fallaron {failed} de {total} radios',
+        radioSongs: 'Canciones de radio',
+        radioSongsHint: 'Las que han bajado las radios desde YouTube.',
+        purgeSongs: 'Borrar canciones de radio',
+        purgePending: 'Pendiente: el bibliotecario las está llevando a la papelera.',
+        purgeDone: '{trashed} a la papelera, {kept} conservadas'
+    },
+    purgeSongs: {
+        title: 'Borrar canciones de radio',
+        consequence: 'Se paran todas las descargas, se vacían las colas de todas las radios y las canciones que bajaron las radios van a la papelera. Las de tus listas se quedan.',
+        confirm: 'Borrar',
+        cancel: 'Cancelar'
     },
     toast: {
         done: 'Hecho',

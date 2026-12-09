@@ -1,0 +1,47 @@
+.vinyl {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: var(--primary-soft);
+}
+
+.vinyl__disc {
+    animation: vinyl-spin 3.6s linear infinite;
+    animation-play-state: paused;
+}
+
+.vinyl__disc--spinning {
+    animation-play-state: running;
+}
+
+@keyframes vinyl-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.vinyl__body {
+    fill: var(--vinyl-disc);
+}
+
+.vinyl__groove {
+    fill: none;
+    stroke: var(--vinyl-groove);
+}
+
+.vinyl__shine {
+    fill: none;
+    stroke: var(--vinyl-shine);
+}
+
+.vinyl__label {
+    fill: var(--primary);
+}
+
+.vinyl__hole {
+    fill: var(--vinyl-disc);
+}

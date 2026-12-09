@@ -1,0 +1,35 @@
+.free-speakers {
+    flex: 1 1 300px;
+    min-width: 0;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-radius: 18px;
+}
+
+.free-speakers--droppable {
+    border-style: dashed;
+    border-color: var(--muted);
+}
+
+.free-speakers--over {
+    border-style: solid;
+    border-color: var(--primary);
+}
+
+.free-speakers__title {
+    font-size: 17px;
+}
+
+.free-speakers__hint {
+    margin: 2px 0 4px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.free-speakers__none {
+    padding: 6px 2px;
+    font-size: 14px;
+    color: var(--muted);
+}

@@ -195,7 +195,7 @@ class MusicAssistant:
     async def clear_queue(self, queue_id: str) -> None:
         await self.send_command("player_queues/clear", {"queue_id": queue_id})
 
-    async def play_media(self, queue_id: str, uri: str, option: Literal["replace", "add"]) -> None:
+    async def play_media(self, queue_id: str, uri: str, option: Literal["play", "replace", "add"]) -> None:
         await self.send_command("player_queues/play_media", {"queue_id": queue_id, "media": [uri], "option": option})
 
     # endregion

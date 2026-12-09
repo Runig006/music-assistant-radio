@@ -8,9 +8,16 @@ export const useRadioStore = defineStore('radios', function () {
     const radios = ref([]);
     //When the list arrived: what plays has gone on since then
     const fetchedAt = ref(0);
+    //Reads can overlap when changes come one after another: only the answer to the last one is kept
+    let lastReadNumber = 0;
 
     async function fetchRadios() {
+        lastReadNumber += 1;
+        const readNumber = lastReadNumber;
         const list = await radiosApi.getAllRadios();
+        if (readNumber !== lastReadNumber) {
+            return;
+        }
         radios.value = list;
         fetchedAt.value = Date.now();
     }
@@ -25,6 +32,21 @@ export const useRadioStore = defineStore('radios', function () {
     async function createRadio() {
         await radiosApi.createRadio();
         await fetchRadios();
+    }
+
+    async function addLinkToRadio(radioId, url) {
+        await radiosApi.addLinkToRadio(radioId, url);
+        await fetchRadios();
+    }
+
+    //Every queue is empty after it, so the radios are read again
+    async function requestRadioSongsPurge() {
+        await radiosApi.requestRadioSongsPurge();
+        await fetchRadios();
+    }
+
+    function getRadioSongsPurgeStatus() {
+        return radiosApi.getRadioSongsPurgeStatus();
     }
 
     async function renameRadio(radioId, name) {
@@ -50,9 +72,9 @@ export const useRadioStore = defineStore('radios', function () {
         return result.failed;
     }
 
+    //Called many times while a slider moves: the live connection brings the new volume, nothing is read here
     async function setRadioVolume(radioId, volumeLevel) {
         await radiosApi.setRadioVolume(radioId, volumeLevel);
-        await fetchRadios();
     }
 
     async function playMediaOnRadio(radioId, uri) {
@@ -96,6 +118,9 @@ export const useRadioStore = defineStore('radios', function () {
         fetchRadios,
         findRadio,
         createRadio,
+        addLinkToRadio,
+        requestRadioSongsPurge,
+        getRadioSongsPurgeStatus,
         renameRadio,
         deleteRadio,
         syncRadio,

@@ -1,0 +1,7 @@
+//Glass panel over the background: radio cards, free speakers, menus
+.panel {
+    background: var(--panel-bg);
+    backdrop-filter: var(--panel-blur);
+    -webkit-backdrop-filter: var(--panel-blur);
+    border: 1px solid var(--border);
+}

@@ -1,0 +1,7 @@
+@use './colors' as colors;
+
+//The toast is the page turned inside out
+:root {
+    --toast-bg: #{colors.$body-color};
+    --toast-text: #{colors.$body-bg};
+}

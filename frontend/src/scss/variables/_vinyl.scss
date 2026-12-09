@@ -1,0 +1,8 @@
+@use 'sass:color';
+@use './colors' as colors;
+
+:root {
+    --vinyl-disc: #{color.mix(colors.$body-color, colors.$body-bg, 1.5%)};
+    --vinyl-groove: #{color.mix(colors.$body-color, colors.$body-bg, 12%)};
+    --vinyl-shine: #{color.change(colors.$white, $alpha: 0.18)};
+}

@@ -1,0 +1,31 @@
+.toggle-switch {
+    width: 48px;
+    height: 28px;
+    flex-shrink: 0;
+    padding: 3px;
+    display: flex;
+    border: 0;
+    border-radius: 99px;
+    background: var(--track);
+    transition: background 0.2s ease;
+}
+
+.toggle-switch--on {
+    background: var(--success);
+}
+
+.toggle-switch--primary.toggle-switch--on {
+    background: var(--primary);
+}
+
+.toggle-switch__knob {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--white);
+    transition: transform 0.2s ease;
+}
+
+.toggle-switch--on .toggle-switch__knob {
+    transform: translateX(20px);
+}

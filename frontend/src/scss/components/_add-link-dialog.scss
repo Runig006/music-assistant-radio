@@ -1,0 +1,29 @@
+.add-link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.add-link__input {
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.add-link__input--invalid {
+    border-color: var(--danger-text);
+}
+
+.add-link__error {
+    font-size: 13px;
+    color: var(--danger-text);
+}
+
+.add-link__buttons {
+    margin-top: 8px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}

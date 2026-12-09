@@ -9,6 +9,18 @@ export function createRadio() {
     return callApi('POST', '/api/radios', {});
 }
 
+export function addLinkToRadio(radioId, url) {
+    return callApi('POST', '/api/radios/' + radioId + '/links', { url: url });
+}
+
+export function requestRadioSongsPurge() {
+    return callApi('POST', '/api/radio-songs/purge');
+}
+
+export function getRadioSongsPurgeStatus() {
+    return callApi('GET', '/api/radio-songs/purge');
+}
+
 export function renameRadio(radioId, name) {
     return callApi('PATCH', '/api/radios/' + radioId, { name: name });
 }

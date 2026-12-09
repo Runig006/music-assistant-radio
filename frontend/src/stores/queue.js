@@ -12,6 +12,7 @@ export const useQueueStore = defineStore('queue', function () {
     const items = ref([]);
     const totalItems = ref(0);
     const currentIndex = ref(null);
+    let lastReadNumber = 0;
 
     async function openRadioQueue(newRadioId) {
         radioId.value = newRadioId;
@@ -23,7 +24,13 @@ export const useQueueStore = defineStore('queue', function () {
     }
 
     async function fetchQueuePage() {
+        lastReadNumber += 1;
+        const readNumber = lastReadNumber;
         const result = await radiosApi.getRadioQueue(radioId.value, QUEUE_PAGE_SIZE, page.value * QUEUE_PAGE_SIZE);
+        //Reads can overlap when changes come one after another: only the answer to the last one is kept
+        if (readNumber !== lastReadNumber) {
+            return;
+        }
         const lastPage = Math.max(0, Math.ceil(result.queue.items / QUEUE_PAGE_SIZE) - 1);
         //The queue got shorter (a song removed, another list played): back to its last page
         if (page.value > lastPage) {

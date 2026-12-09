@@ -1,0 +1,64 @@
+.radio-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.radio-header__name {
+    flex: 1 1 140px;
+    font-family: var(--font-display);
+    font-size: 21px;
+}
+
+.radio-header__buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.radio-header__queue {
+    height: 36px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.radio-header__delete {
+    color: var(--danger-text);
+}
+
+.radio-header__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.radio-header__input {
+    flex: 1 1 160px;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.radio-header__input--invalid {
+    border-color: var(--danger-text);
+}
+
+.radio-header__error {
+    flex-basis: 100%;
+    font-size: 13px;
+    color: var(--danger-text);
+}

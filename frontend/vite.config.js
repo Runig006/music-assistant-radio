@@ -8,7 +8,8 @@ export default defineConfig({
     plugins: [vue()],
     server: {
         proxy: {
-            '/api': API_URL
+            //ws: the live connection /api/live goes through the proxy too
+            '/api': { target: API_URL, ws: true }
         }
     }
 });

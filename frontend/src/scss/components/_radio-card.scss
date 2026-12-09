@@ -1,0 +1,99 @@
+.radio-card {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    overflow: hidden;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-radius: 20px;
+    transition: transform 0.18s ease, border-color 0.3s ease;
+    animation: radio-card-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.radio-card--playing {
+    border-color: var(--primary-border);
+}
+
+.radio-card--droppable {
+    border-style: dashed;
+    border-color: var(--muted);
+}
+
+.radio-card--over {
+    border-style: solid;
+    border-color: var(--primary);
+    transform: scale(1.015);
+}
+
+.radio-card__drop-hint {
+    margin-top: -6px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.radio-card__notice {
+    padding: 10px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border-radius: 12px;
+    background: var(--warning-soft);
+    color: var(--warning-text);
+    font-size: 13px;
+}
+
+.radio-card__notice--danger {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+}
+
+.radio-card__download {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.radio-card__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.radio-card__volume {
+    flex: 1 1 140px;
+}
+
+.radio-card__speakers {
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px solid var(--border);
+}
+
+.radio-card__speakers-title {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
+.radio-card__empty {
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px dashed var(--border);
+    font-size: 13px;
+    text-align: center;
+    color: var(--muted);
+}
+
+@keyframes radio-card-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}

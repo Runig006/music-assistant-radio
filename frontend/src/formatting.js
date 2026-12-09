@@ -1,8 +1,8 @@
-//One colour per radio, by id, so a radio keeps it when others are added or deleted
-const RADIO_COLORS = ['#f5a524', '#2dd4bf', '#ff7a6b', '#a78bfa', '#84cc16', '#38bdf8'];
+//One theme per radio, by id, so a radio keeps it when others are added or deleted. Same names as $themes in scss/variables/_colors.scss
+export const RADIO_THEMES = ['theme-amber', 'theme-teal', 'theme-coral', 'theme-violet', 'theme-lime', 'theme-sky'];
 
-export function getRadioColor(radioId) {
-    return RADIO_COLORS[(radioId - 1) % RADIO_COLORS.length];
+export function getRadioTheme(radioId) {
+    return RADIO_THEMES[(radioId - 1) % RADIO_THEMES.length];
 }
 
 //"3:07"; a dash when the duration is unknown, as for a live stream
